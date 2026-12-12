@@ -789,7 +789,7 @@ IRAM_ATTR void adc_monitor_task(void *parameter){ // everything used in the loop
                                 sensor_state     = SS_RAMP_UP; // change state to ramp up
                                 //work_plan        = MOTION_PLAN_HOLD_HARD; // use hold hard to indicate touch for the planner; hold soft does the same motionwise but does not trigger the initial touch flag
                                 work_plan        = MOTION_PLAN_HARD_SHORT; // give it a hard retraction on very first contact, normally overshoots here
-                                for( int i = CSENSE_SAMPLER_BUFFER_SIZE; i >= 0; --i ){ // on contact forcefill the multisampler with a little above setpoint to get the averages up fast
+                                for( int i = CSENSE_SAMPLER_BUFFER_SIZE-1; i >= 0; --i ){ // on contact forcefill the multisampler with a little above setpoint to get the averages up fast
                                     if( multisample_buffer[i] < cfd_setpoint_min + ADC_JITTER ){
                                         multisample_buffer[i] = cfd_setpoint_min + ADC_JITTER;
                                     }
